@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Свет Христов | Указатели</title>
+    <!-- Подключаем Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Nunito', 'Segoe UI', 'Comic Neue', sans-serif;
+            background: #b48a62;
+            background-image: radial-gradient(circle at 10% 20%, rgba(218, 178, 115, 0.08) 0%, rgba(0,0,0,0) 50%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .app-container {
+            max-width: 520px; /* Уже! */
+            width: 100%;
+            background: #fff6e8;
+            border-radius: 40px;
+            box-shadow: 0 20px 35px rgba(100, 70, 30, 0.15);
+            padding: 25px 15px 30px; /* Меньше боковых отступов */
+            border: 1px solid #f0dbb4;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 500; /* Тоньше */
+            font-size: 1.8rem;
+            color: #4a3520;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 400;
+            color: #7a5a3a;
+            font-size: 1rem;
+            margin-bottom: 18px;
+        }
+
+        /* ===== РАМКА С КАРУСЕЛЬЮ ===== */
+        .frame-wrapper {
+            position: relative;
+            width: 354px;
+            height: 473px;
+            margin: 0 auto 20px;
+            max-width: 100%;
+        }
+
+        .carousel-window {
+            position: absolute;
+            top: 51px;
+            left: 42px;
+            width: 269px;
+            height: 371px;
+            overflow: hidden;
+            border-radius: 12px;
+            z-index: 1;
+        }
+
+        .carousel-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .frame-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 354px;
+            height: 473px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .frame-overlay img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Кнопка */
+        .roll-btn {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 500; /* Тоньше */
+            background: #b48a62;
+            color: white;
+            border: none;
+            padding: 14px 38px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #8a6b4a;
+            transition: 0.1s;
+            margin-bottom: 18px;
+        }
+
+        .roll-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 #8a6b4a;
+        }
+
+        .roll-btn:disabled {
+            background: #d5c4b0;
+            box-shadow: 0 5px 0 #a89b8a;
+            cursor: not-allowed;
+        }
+
+        /* Блок со стихом */
+        .verse-box {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 18px;
+            border: 2px solid #e6dacb;
+            max-width: 450px;
+            margin: 0 auto;
+            min-height: 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: opacity 0.5s;
+        }
+
+        .verse-box.empty {
+            opacity: 0.5;
+            font-style: italic;
+            color: #a58d7a;
+            font-weight: 400;
+        }
+
+        .verse-text {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700; /* Жирнее — для стиха */
+            font-size: 1.05rem;
+            color: #3e2c1a;
+            font-style: italic;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        .verse-ref {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 500; /* Средний */
+            font-size: 0.9rem;
+            color: #b48a62;
+            font-style: normal;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .footer a {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 400; /* Тоньше для ссылки */
+            color: #4A90D9;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #4A90D9;
+        }
+
+        /* Адаптив */
+        @media (max-width: 500px) {
+            .app-container {
+                max-width: 380px;
+                padding: 20px 10px 25px;
+            }
+            .frame-wrapper {
+                width: 300px;
+                height: 400px;
+            }
+            .carousel-window {
+                top: 43px;
+                left: 35px;
+                width: 228px;
+                height: 314px;
+            }
+            .frame-overlay {
+                width: 300px;
+                height: 400px;
+            }
+            .header h1 { font-size: 1.5rem; }
+            .verse-text { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <h1>🕯️ Свет Христов</h1>
+            <p>Нажимай на кнопку и узнай, что говорит Писание о свете!</p>
+        </div>
+
+        <div class="frame-wrapper">
+            <div class="carousel-window">
+                <div class="carousel-track" id="carouselTrack"></div>
+            </div>
+            <div class="frame-overlay">
+                <img src="frame.png" alt="Рождественская рамка">
+            </div>
+        </div>
+
+        <button class="roll-btn" id="rollBtn" onclick="rollCarousel()">🔄 Покрутить</button>
+
+        <div class="verse-box empty" id="verseBox">
+            Нажмите «Покрутить», чтобы увидеть свет!
+        </div>
+
+        <div class="footer">
+            <a href="https://ykazateli.com/">🏠 «Указатели» - материалы для Библейских уроков</a>
+        </div>
+    </div>
+
+    <script>
+        const slidesData = [
+            { img: 'light_1.png', verse: '«Свет во тьме светит, и тьма не объяла его»', ref: 'Иоанна 1:5' },
+            { img: 'light_2.png', verse: '«Слово Твоё — светильник ноге моей и свет стезе моей»', ref: 'Псалом 118:105' },
+            { img: 'light_3.png', verse: '«Народ, сидящий во тьме, увидел свет великий»', ref: 'Матфея 4:16' },
+            { img: 'light_4.png', verse: '«...звезда, которую видели они на востоке, шла перед ними...»', ref: 'Матфея 2:9' },
+            { img: 'light_5.png', verse: '«Я свет миру; кто последует за Мною, тот не будет ходить во тьме»', ref: 'Иоанна 8:12' },
+            { img: 'light_6.png', verse: '«Сын Божий пришёл и дал нам свет»', ref: '1 Иоанна 5:20' }
+        ];
+
+        const carouselTrack = document.getElementById('carouselTrack');
+        const verseBox = document.getElementById('verseBox');
+        const rollBtn = document.getElementById('rollBtn');
+
+        let currentSlideIndex = 0;
+        let isRolling = false;
+
+        function createSlides() {
+            carouselTrack.innerHTML = '';
+            slidesData.forEach((slide, index) => {
+                const slideDiv = document.createElement('div');
+                slideDiv.className = 'carousel-slide' + (index === 0 ? ' active' : '');
+                slideDiv.dataset.index = index;
+                const img = document.createElement('img');
+                img.src = slide.img;
+                img.alt = 'Свет';
+                slideDiv.appendChild(img);
+                carouselTrack.appendChild(slideDiv);
+            });
+        }
+
+        function rollCarousel() {
+            if (isRolling) return;
+            isRolling = true;
+            rollBtn.disabled = true;
+
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * slidesData.length);
+            } while (newIndex === currentSlideIndex && slidesData.length > 1);
+
+            let flickerCount = 0;
+            const totalFlickers = 8 + Math.floor(Math.random() * 5);
+
+            const flickerInterval = setInterval(() => {
+                const randomIdx = Math.floor(Math.random() * slidesData.length);
+                showSlide(randomIdx);
+                flickerCount++;
+
+                if (flickerCount >= totalFlickers) {
+                    clearInterval(flickerInterval);
+                    showSlide(newIndex);
+                    currentSlideIndex = newIndex;
+                    showVerse(newIndex);
+                    isRolling = false;
+                    rollBtn.disabled = false;
+                }
+            }, 80);
+        }
+
+        function showSlide(index) {
+            document.querySelectorAll('.carousel-slide').forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+        }
+
+        function showVerse(index) {
+            const data = slidesData[index];
+            verseBox.classList.remove('empty');
+            verseBox.innerHTML = `
+                <div class="verse-text">${data.verse}</div>
+                <div class="verse-ref">— ${data.ref}</div>
+            `;
+        }
+
+        window.onload = () => {
+            createSlides();
+        };
+    </script>
+</body>
+</html>
